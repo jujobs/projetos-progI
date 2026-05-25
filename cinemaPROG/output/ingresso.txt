@@ -1,0 +1,9 @@
+=========================================
+  ||        CINE-PROGRAMACAO TICKETS    ||
+  ||====================================||
+  || FILME: Batman: O Retorno do Codigo ||
+  || ASSENTO: Fileira [2] | Cadeira [2] ||
+  || TIPO: Meia-Entrada                   ||
+  || VALOR: R$ 12.00                     ||
+  ||            BOM FILME!              ||
+=========================================
