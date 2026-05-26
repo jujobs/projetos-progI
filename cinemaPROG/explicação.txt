@@ -1,0 +1,344 @@
+Com certeza, meu velho! Aqui está o código inteirinho, com **comentários detalhados em cada linha** para você salvar, estudar ou rodar direto no seu compilador.
+
+```c
+#include <stdio.h>      // Inclui a biblioteca padrão de entrada/saída (para usar printf e scanf)
+#include <stdlib.h>     // Inclui funções utilitárias (usada aqui para limpar a tela e pausar o sistema)
+#include <windows.h>    // Inclui comandos específicos para o sistema operacional Windows
+
+#define FILMES_QTD 3    // Cria uma constante para definir que o cinema terá 3 filmes em cartaz
+#define FILEIRAS 5      // Cria uma constante para definir que cada sala terá 5 fileiras de assentos
+#define CADEIRAS 6      // Cria uma constante para definir que cada fileira terá 6 cadeiras
+
+// Define os códigos ANSI para mudar as cores dos textos no terminal do Windows
+#define VERDE    "\x1b[32m" // Código para a cor verde (assentos livres)
+#define VERMELHO "\x1b[31m" // Código para a cor vermelha (assentos ocupados ou erros)
+#define CIANO    "\x1b[36m" // Código para a cor ciano (títulos e divisórias)
+#define AMARELO  "\x1b[33m" // Código para a cor amarela (destaques do menu e ingresso)
+#define RESET    "\x1b[0m"  // Código para resetar o texto de volta à cor padrão do terminal
+
+int main() { // Início da função principal, onde a execução do programa começa
+
+    // Cria a matriz 3D para as salas de cinema e inicializa todas as posições com 0 (todos assentos livres)
+    int sala[FILMES_QTD][FILEIRAS][CADEIRAS] = {0};
+
+    // Cria uma matriz de caracteres (lista de strings) com os nomes dos 3 filmes disponíveis
+    char filmes[FILMES_QTD][50] = {
+        "1. Whiplash",
+        "2. Interestellar",
+        "3. Supergirl"
+    };
+
+    int opcao, filmeEscolhido, f, c; // Declara as variáveis para escolhas de menu, filme, fileira (f) e cadeira (c)
+    float faturamentoTotal = 0;      // Declara e zera a variável que vai acumular o dinheiro total das vendas
+    float precoIngresso = 30;         // Define o preço base do ingresso inteiro como R$ 30,00
+
+    system("cls"); // Limpa a tela do terminal antes de mostrar a tela inicial
+
+    // Bloco de comandos para imprimir um banner em "Arte ASCII" na cor ciano
+    printf(CIANO); // Ativa a cor ciano no terminal
+    printf("    ____ ___ _   _ _____ __  __     _    \n");
+    printf("  / ___|_ _| \\ | | ____|  \\/  |   / \\   \n");
+    printf(" | |    | ||  \\| |  _| | |\\/| |  / _ \\  \n");
+    printf(" | |___ | || |\\  | |___| |  | | / ___ \\ \n");
+    printf("  \\____|___|_| \\_|_____|_|  |_/_/   \\_\\\n\n" RESET); // Imprime a última linha e desativa a cor
+
+    // Imprime o cabeçalho de boas-vindas do sistema
+    printf("====================================\n");
+    printf("      CINE PROGRAMACAO\n");
+    printf("====================================\n\n");
+
+    system("pause"); // Exibe "Pressione qualquer tecla para continuar..." e espera o usuário interagir
+
+    do { // Início do loop "do-while", que mantém o menu rodando até que a opção de saída (0) seja escolhida
+
+        system("cls"); // Limpa a tela a cada nova volta do menu principal
+
+        // Imprime o cabeçalho do menu principal em ciano
+        printf(CIANO "====================================\n");
+        printf("     CINE-PROGRAMACAO - MENU       \n");
+        printf("====================================\n" RESET);
+
+        // Imprime as opções do menu estilizadas com a cor amarela nas descrições
+        printf("1. " AMARELO "Ver Filmes em Cartaz\n" RESET);
+        printf("2. " AMARELO "Comprar Ingresso\n" RESET);
+        printf("3. " AMARELO "Ver Sala\n" RESET);
+        printf("4. " AMARELO "Painel do Admin\n" RESET);
+        printf("0. Sair\n");
+
+        printf("\nEscolha uma opcao: "); // Solicita que o usuário escolha um número
+        scanf("%d", &opcao);            // Lê o número digitado e armazena na variável 'opcao'
+
+        switch(opcao) { // Inicia a estrutura switch para direcionar o programa com base na 'opcao' escolhida
+
+            case 1: // CASO A OPÇÃO SEJA 1: VER FILMES
+
+                system("cls"); // Limpa a tela para exibir a lista de filmes
+
+                // Cabeçalho da seção de filmes
+                printf(CIANO "====================================\n");
+                printf("          FILMES EM CARTAZ           \n");
+                printf("====================================\n\n" RESET);
+
+                // Loop que roda de 0 a 2 para listar todos os filmes salvos na matriz de strings
+                for(int i = 0; i < FILMES_QTD; i++) {
+                    printf("%s\n", filmes[i]); // Imprime o filme correspondente ao índice atual (i)
+                }
+
+                printf("\n");   // Pula uma linha para fins de estética
+                system("pause"); // Pausa a tela para que o usuário consiga ler os filmes disponíveis
+
+                break; // Encerra o caso 1 e volta para o início do loop do menu
+
+            case 2: // CASO A OPÇÃO SEJA 2: COMPRAR INGRESSO
+
+                system("cls"); // Limpa a tela para iniciar o fluxo de compra
+
+                // Cabeçalho da seção de vendas
+                printf(CIANO "====================================\n");
+                printf("        COMPRA DE INGRESSO         \n");
+                printf("====================================\n\n" RESET);
+
+                // Loop para exibir a lista de filmes para o cliente escolher
+                for(int i = 0; i < FILMES_QTD; i++) {
+                    printf("%s\n", filmes[i]);
+                }
+
+                printf("\nEscolha o numero do filme: "); // Pede o número do filme desejado
+                scanf("%d", &filmeEscolhido);           // Salva a resposta em 'filmeEscolhido'
+
+                // Validação: Verifica se o número digitado está fora do intervalo válido (menor que 1 ou maior que 3)
+                if(filmeEscolhido < 1 || filmeEscolhido > FILMES_QTD) {
+
+                    printf(VERMELHO "\nFilme invalido!\n" RESET); // Exibe mensagem de erro em vermelho
+                    system("pause");                             // Pausa para o usuário ver o erro
+
+                } else { // Caso o filme escolhido seja válido, entra no fluxo de assentos
+
+                    // Ajusta o índice (ex: se escolheu filme 1, vira índice 0 na matriz, já que C começa do zero)
+                    int filme = filmeEscolhido - 1;
+
+                    system("cls"); // Limpa a tela para carregar o mapa da sala
+
+                    // Cabeçalho do mapa de assentos
+                    printf(CIANO "====================================\n");
+                    printf("          MAPA DE ASSENTOS         \n");
+                    printf("====================================\n\n" RESET);
+
+                    // Imprime a legenda de cores dos assentos
+                    printf("( " VERDE "O" RESET " = Livre | " VERMELHO "X" RESET " = Ocupado )\n\n");
+
+                    printf("    "); // Dá um espaçamento inicial para alinhar os índices das colunas
+
+                    // Loop para imprimir os números das colunas (cadeiras de [0] a [5]) no topo
+                    for(int j = 0; j < CADEIRAS; j++) {
+                        printf("[%d] ", j);
+                    }
+
+                    printf("\n"); // Pula de linha após desenhar o topo das colunas
+
+                    // Loop externo: passa por cada uma das fileiras (linhas da matriz)
+                    for(int i = 0; i < FILEIRAS; i++) {
+
+                        printf("[%d] ", i); // Imprime o número da fileira atual no começo da linha
+
+                        // Loop interno: passa por cada uma das cadeiras daquela fileira específica
+                        for(int j = 0; j < CADEIRAS; j++) {
+
+                            // Verifica se na posição da matriz o valor é 0 (livre)
+                            if(sala[filme][i][j] == 0) {
+                                printf(VERDE " O  " RESET); // Se estiver livre, imprime 'O' em verde
+                            } else {
+                                printf(VERMELHO " X  " RESET); // Se for 1, imprime 'X' em vermelho
+                            }
+                        }
+
+                        printf("\n"); // Pula para a próxima linha para desenhar a próxima fileira de cadeiras
+                    }
+
+                    // Solicita as coordenadas exatas do assento
+                    printf("\nDigite a fileira: ");
+                    scanf("%d", &f); // Salva o número da fileira digitada em 'f'
+
+                    printf("Digite a cadeira: ");
+                    scanf("%d", &c); // Salva o número da cadeira digitada em 'c'
+
+                    // Verifica se as coordenadas digitadas pertencem à sala (limites entre 0 e o tamanho máximo)
+                    if(f >= 0 && f < FILEIRAS && c >= 0 && c < CADEIRAS) {
+
+                        // Verifica se o assento escolhido está realmente livre (igual a 0)
+                        if(sala[filme][f][c] == 0) {
+
+                            int tipoIngresso;                 // Variável para armazenar o tipo (Inteira ou Meia)
+                            float valorPago = precoIngresso; // Define inicialmente que o valor a pagar é o valor cheio
+
+                            // Exibe as opções de preço na tela
+                            printf("\n1. Inteira - R$ %.2f", precoIngresso);
+                            printf("\n2. Meia - R$ %.2f", precoIngresso / 2);
+
+                            printf("\nEscolha o tipo: ");
+                            scanf("%d", &tipoIngresso); // Salva a escolha do tipo de ingresso
+
+                            // Se o usuário escolher a opção 2 (Meia), recalcula o valor para metade do preço
+                            if(tipoIngresso == 2) {
+                                valorPago = precoIngresso / 2;
+                            }
+
+                            sala[filme][f][c] = 1; // Altera o valor na matriz para 1, marcando o assento como Ocupado
+
+                            faturamentoTotal += valorPago; // Adiciona o valor desta venda ao faturamento total acumulado
+
+                            system("cls"); // Limpa a tela para gerar o comprovante físico do ingresso
+
+                            // Imprime o layout simulando um bilhete físico de cinema na cor amarela
+                            printf(AMARELO);
+                            printf("=========================================\n");
+                            printf("  ||        CINE PROGRAMACAO          ||\n");
+                            printf("  ||==================================||\n");
+                            printf("  || FILME: %-26s||\n", filmes[filme] + 3); // Imprime o filme ignorando os 3 primeiros caracteres ("1. ")
+                            printf("  || FILEIRA: %-24d||\n", f);                 // Imprime o número da fileira escolhida
+                            printf("  || CADEIRA: %-24d||\n", c);                 // Imprime o número da cadeira escolhida
+
+                            // Imprime textualmente se o ingresso foi meia ou inteira no bilhete
+                            if(tipoIngresso == 2) {
+                                printf("  || TIPO: %-28s||\n", "Meia");
+                            } else {
+                                printf("  || TIPO: %-28s||\n", "Inteira");
+                            }
+
+                            printf("  || VALOR: R$ %-22.2f||\n", valorPago); // Imprime o valor final pago formatado
+                            printf("  ||                                  ||\n");
+                            printf("  ||          BOM FILME!              ||\n");
+                            printf("=========================================\n" RESET); // Fecha o bilhete e limpa a cor amarela
+
+                        } else { // Caso o assento verificado no if seja igual a 1 (já ocupado)
+                            printf(VERMELHO "\nEsse assento ja esta ocupado!\n" RESET);
+                        }
+
+                    } else { // Caso as coordenadas f ou c ultrapassem o tamanho da matriz sala
+                        printf(VERMELHO "\nAssento invalido!\n" RESET);
+                    }
+
+                    printf("\n");
+                    system("pause"); // Dá uma pausa para o cliente finalizar o processo de atendimento da compra
+                }
+
+                break; // Encerra o caso 2
+
+            case 3: // CASO A OPÇÃO SEJA 3: VISUALIZAR MAPA DE UMA SALA
+
+                system("cls"); // Limpa a tela para a exibição estritamente visual da sala
+
+                // Cabeçalho da seção
+                printf(CIANO "====================================\n");
+                printf("          VISUALIZAR SALA          \n");
+                printf("====================================\n\n" RESET);
+
+                // Lista os filmes disponíveis para o usuário escolher qual sala ele quer consultar
+                for(int i = 0; i < FILMES_QTD; i++) {
+                    printf("%s\n", filmes[i]);
+                }
+
+                printf("\nEscolha o filme: ");
+                scanf("%d", &filmeEscolhido); // Lê a sala do filme que será desenhada
+
+                // Faz a mesma validação para garantir que o filme digitado existe
+                if(filmeEscolhido < 1 || filmeEscolhido > FILMES_QTD) {
+
+                    printf(VERMELHO "\nFilme invalido!\n" RESET);
+
+                } else { // Se for válido, faz o desenho exato do mapa (igual feito no case 2)
+
+                    int filme = filmeEscolhido - 1; // Ajusta para o índice da matriz base zero
+
+                    printf(CIANO "\n====================================\n");
+                    printf("             MAPA DA SALA           \n");
+                    printf("====================================\n\n" RESET);
+
+                    printf("    ");
+
+                    // Desenha o cabeçalho das colunas [0] a [5]
+                    for(int j = 0; j < CADEIRAS; j++) {
+                        printf("[%d] ", j);
+                    }
+
+                    printf("\n");
+
+                    // Varre as fileiras e colunas imprimindo O (Verde) para 0 e X (Vermelho) para 1
+                    for(int i = 0; i < FILEIRAS; i++) {
+
+                        printf("[%d] ", i); // Número da fileira lateral
+
+                        for(int j = 0; j < CADEIRAS; j++) {
+
+                            if(sala[filme][i][j] == 0) {
+                                printf(VERDE " O  " RESET);
+                            } else {
+                                printf(VERMELHO " X  " RESET);
+                            }
+                        }
+
+                        printf("\n");
+                    }
+                }
+
+                printf("\n");
+                system("pause"); // Pausa o mapa na tela para conferência do usuário
+
+                break; // Encerra o caso 3
+
+            case 4: // CASO A OPÇÃO SEJA 4: PAINEL ADMINISTRATIVO (ESTATÍSTICAS)
+
+                system("cls"); // Limpa a tela para os dados do administrador
+
+                // Cabeçalho da área administrativa
+                printf(CIANO "====================================\n");
+                printf("            PAINEL ADMIN            \n");
+                printf("====================================\n\n" RESET);
+
+                // Mostra o dinheiro total arrecadado até o momento no sistema em verde
+                printf("Faturamento total: " VERDE "R$ %.2f\n\n" RESET, faturamentoTotal);
+
+                // Loop para fazer uma varredura geral e contar assentos vendidos por filme
+                for(int filme = 0; filme < FILMES_QTD; filme++) {
+
+                    int ocupados = 0; // Cria um contador local resetado em zero para cada filme analisado
+
+                    // Varre a matriz de assentos linha por linha, coluna por coluna desse filme específico
+                    for(int i = 0; i < FILEIRAS; i++) {
+                        for(int j = 0; j < CADEIRAS; j++) {
+
+                            // Se a posição atual for 1, significa que o assento foi vendido
+                            if(sala[filme][i][j] == 1) {
+                                ocupados++; // Incrementa +1 na contagem de ingressos vendidos para este filme
+                            }
+                        }
+                    }
+
+                    // Imprime o relatório final do filme atual com o nome cortado e a quantidade de assentos cheios
+                    printf("- %s -> %d assentos ocupados\n",
+                           filmes[filme] + 3, ocupados);
+                }
+
+                printf("\n");
+                system("pause"); // Pausa a tela para o administrador analisar os dados de vendas
+
+                break; // Encerra o caso 4
+
+            case 0: // CASO A OPÇÃO SEJA 0: SAIR DO SISTEMA
+
+                printf("\nEncerrando sistema...\n"); // Mostra mensagem de encerramento
+
+                break; // Encerra o caso 0
+
+            default: // CASO O USUÁRIO DIGITE QUALQUER OUTRA COISA FORA DE 0 A 4
+
+                printf(VERMELHO "\nOpcao invalida!\n" RESET); // Exibe aviso de erro
+                system("pause");                             // Aguarda o usuário ciente antes de recarregar o menu
+        }
+
+    } while(opcao != 0); // O loop continuará repetindo enquanto a variável 'opcao' não receber o número 0
+
+    return 0; // Informa ao sistema operacional que o programa terminou com sucesso e sem erros gritantes
+} // Fim da função main e fechamento do bloco de código geral do programa
+
+```
